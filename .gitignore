@@ -1,0 +1,18 @@
+# The IMI APPROACH data is not public and must never be committed.
+data/*
+!data/README.md
+*.pkl
+*.pkl.bz2
+*.csv
+*.csv.bz2
+
+# Figures written by the notebook. They are drawn from patient-level data.
+fig_*.png
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
