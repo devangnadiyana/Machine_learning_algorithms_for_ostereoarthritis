@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oa-progression"
+version = "1.0.0"
+description = "Predicting knee osteoarthritis progression from IMI APPROACH baseline data (MSc dissertation)"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Devang Nadiyana" }]
+dependencies = ["scikit-learn==1.5.1", "pandas>=2.2", "numpy>=1.26"]
+
+[tool.setuptools]
+packages = ["oa_progression"]

@@ -1,0 +1,5 @@
+# What the tests need (the notebook's plotting libraries are not required).
+scikit-learn==1.5.1
+pandas==2.2.3
+numpy==1.26.4
+pytest==8.3.4

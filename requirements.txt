@@ -1,0 +1,9 @@
+# Everything needed to run the notebook. The dissertation results were produced on
+# Python 3.12 with scikit-learn 1.5.1; keep that version to reproduce them exactly.
+scikit-learn==1.5.1
+pandas==2.2.3
+numpy==1.26.4
+scipy==1.14.1
+matplotlib==3.9.2
+shap==0.46.0
+jupyterlab>=4.3
