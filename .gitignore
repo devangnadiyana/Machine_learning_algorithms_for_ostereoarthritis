@@ -6,7 +6,7 @@ data/*
 *.csv
 *.csv.bz2
 
-# Figures written by the notebook. They are drawn from patient-level data.
+# Figures written by the analysis script. They are drawn from patient-level data.
 fig_*.png
 
 # Python and Jupyter

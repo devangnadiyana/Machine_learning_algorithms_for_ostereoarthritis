@@ -119,12 +119,14 @@ Other studies mostly report AUROC, so that is the measure used here. On IMI-APPR
 
 | Path | What it is |
 |------|------------|
-| [`notebooks/oa_progression.ipynb`](notebooks/oa_progression.ipynb) | The experiments, explained step by step, with the printed results from the dissertation run |
+| [`OA_Dissertation_codes.py`](OA_Dissertation_codes.py) | The full analysis as run for the dissertation, in cells that VS Code can run one at a time: data checks, the 48 nested cross-validations, feature selection, missingness thresholds, the final models, SHAP and partial dependence |
 | [`oa_progression/data.py`](oa_progression/data.py) | Loading the sources, matching patient IDs, column types, missingness |
 | [`oa_progression/pipeline.py`](oa_progression/pipeline.py) | Preprocessing, the four algorithms, nested cross-validation, feature selection |
 | [`oa_progression/synthetic.py`](oa_progression/synthetic.py) | Random data in the real files' layout, for tests and for trying the code |
 | [`images/`](images) | The figures used in the dissertation |
 | [`tests/`](tests) | 17 pytest tests that run on synthetic data |
+
+The `oa_progression` package holds the same loading and pipeline code as importable functions, so the tests can check it.
 
 ## Run it
 
@@ -134,15 +136,16 @@ You need Python 3.12. The results above came from scikit-learn 1.5.1, which `req
 python -m venv .venv
 source .venv/bin/activate          # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-pip install -e .
 ```
 
 With access to the data, put the files in `data/` as [`data/README.md`](data/README.md) describes. Without it, generate synthetic data. It has the same layout, but the values are random, so the results mean nothing.
 
 ```bash
-python -m oa_progression.synthetic
-jupyter lab notebooks/oa_progression.ipynb
+python -m oa_progression.synthetic    # only without the real data
+python OA_Dissertation_codes.py
 ```
+
+To go step by step instead, open `OA_Dissertation_codes.py` in VS Code with the Python and Jupyter extensions and run one cell at a time. The figures are saved as `fig_*.png` in the folder you run it from, and git ignores them.
 
 A full run takes around an hour on a laptop. The 48 nested cross-validations took 34 minutes in the dissertation run.
 
@@ -167,14 +170,14 @@ pytest
 * feature selection keeping at least five features
 * the bootstrap interval
 
-GitHub Actions runs them on every push.
+GitHub Actions runs them on every push and checks that the analysis script compiles.
 
 ## History
 
 * **Summer 2026:** written as a Jupyter notebook for the dissertation.
 * **After submission:**
-  * The data loading and pipeline moved into the `oa_progression` package. A side-by-side run on synthetic data confirmed it gives exactly the same results as the original notebook code for all four algorithms.
-  * The notebook now explains each step in text.
+  * The notebook became `OA_Dissertation_codes.py`: the same code and comments, split into VS Code cells, with the data folder read from `OA_DATA_DIR`.
+  * The data loading and pipeline were also written as the `oa_progression` package so they can be tested. A side-by-side run on synthetic data confirmed the package gives exactly the same results as the dissertation code for all four algorithms.
   * Added the synthetic data generator, tests and CI.
 
 ## References

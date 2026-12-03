@@ -64,7 +64,7 @@ def _source_frame(name: str, patients: np.ndarray, signal: np.ndarray, rng: np.r
         columns[f"{name}_numeric_{i:03d}"] = pd.Series(values, dtype="float64")
 
     if name == "clinical":
-        # The notebook looks at mean heart rate by name, so the synthetic clinical data has it too.
+        # The analysis script looks at mean heart rate by name, so the synthetic clinical data has it too.
         columns["BP_HR_mean"] = pd.Series(rng.normal(72, 8, n), dtype="float64")
         columns.pop(f"{name}_numeric_{n_numeric - 1:03d}")
 

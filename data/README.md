@@ -27,4 +27,4 @@ python -m oa_progression.synthetic
 ```
 
 This writes random data with the same files, shapes, column types and ID format to this folder,
-so the notebook and the tests run end to end. The values are random and the results mean nothing.
+so the analysis script and the tests run end to end. The values are random and the results mean nothing.

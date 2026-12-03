@@ -23,3 +23,6 @@ jobs:
 
       - name: Run the tests
         run: pytest
+
+      - name: Check the analysis script compiles
+        run: python -m py_compile OA_Dissertation_codes.py

@@ -18,7 +18,7 @@ import pandas as pd
 SOURCES = ("clinical", "biomarkers", "xray", "mri", "questionnaires")
 
 
-#: ``data/`` next to the package, so the notebook finds it whatever folder it runs from.
+#: ``data/`` next to the package, so the package finds it whatever folder it runs from.
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
